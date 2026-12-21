@@ -1,66 +1,50 @@
-# Desafios de Visualização de Dados
+# Como corrigir gráficos que enganam ou confundem
 
-**5º Período — UNIFSA**  
-**Disciplina: Análise Avançada de Dados**
+Gráficos com problemas de design, refeitos em Python com base em **Cleveland-McGill**, **Gestalt** e **Edward Tufte**. Os dados são fictícios.
 
-## Descrição da Atividade
+## Antes e depois
 
-Esta atividade tem como foco a aplicação prática de conceitos fundamentais de **visualização de dados** com Python, utilizando principalmente as bibliotecas **Matplotlib** e **Seaborn**.
+### 1. A "queda drástica" que era de 3,9%
 
-Ao longo dos desafios, foram construídos e refatorados diferentes tipos de gráficos com o objetivo de representar informações de forma mais **clara**, **honesta** e **eficiente**. Além da implementação dos gráficos, a atividade também exige uma análise crítica baseada em princípios teóricos de visualização.
+| Antes | Depois |
+|---|---|
+| ![Barras com eixo a partir de 950](imagens/vendas-antes.png) | ![Linha com o valor de cada trimestre](imagens/vendas-depois.png) |
 
-Entre os referenciais utilizados, destacam-se:
+**Problema:** as barras começam em 950, e a queda do Q4 parece enorme.
+**Solução:** uma linha com o valor de cada ponto. As vendas foram de 1.020 para 980. O eixo continua parcial, mas os números deixam claro o tamanho real da variação.
 
-- **Cleveland-McGill**, com ênfase na eficácia das codificações visuais;
-- **Gestalt**, especialmente nos princípios de percepção visual;
-- **Edward Tufte**, com conceitos como **Data-Ink Ratio**, **Lie Factor** e **Chartjunk**.
+### 2. Oito fatias difíceis de comparar
 
-## Objetivo
+| Antes | Depois |
+|---|---|
+| ![Pizza com oito produtos](imagens/produtos-antes.png) | ![Barras horizontais com os oito produtos](imagens/produtos-depois.png) |
 
-Aplicar boas práticas de visualização de dados para selecionar, construir e refatorar gráficos de acordo com o tipo de informação representada, buscando melhorar a interpretação visual e evitar distorções.
+**Problema:** comparar ângulos e áreas é impreciso, e as fatias têm tamanhos parecidos.
+**Solução:** barras em uma escala comum. O ranking fica claro: o Produto 1 vende 150, contra 120 do segundo.
 
-A análise desenvolvida ao longo da atividade busca responder, principalmente, às seguintes questões:
+### 3. Cores que não significam nada
 
-- Qual tipo de gráfico é mais adequado para cada cenário?
-- Como representar os dados de forma mais clara e honesta?
-- Quais problemas visuais podem prejudicar a interpretação do gráfico?
-- Como princípios teóricos de visualização ajudam a justificar escolhas de design?
+| Antes | Depois |
+|---|---|
+| ![Barras com uma cor por funcionário](imagens/funcionarios-antes.png) | ![Barras com cor única](imagens/funcionarios-depois.png) |
 
-## Estrutura da Atividade
+**Problema:** cada cor sugere um grupo que não existe.
+**Solução:** uma cor só. A atenção vai para a pontuação.
 
-A atividade foi dividida em duas partes principais:
+## O que há no notebook
 
-### Parte 1 — Escolha do Gráfico Adequado
-Nesta etapa, o foco foi selecionar o tipo de gráfico mais apropriado para diferentes conjuntos de dados e contextos analíticos.
+- **Parte 1, escolha do gráfico:** cinco cenários (comparação, distribuição, tendência, relação e composição), cada um com a justificativa da escolha.
+- **Parte 2, refatoração:** cinco gráficos problemáticos, com o diagnóstico e a versão corrigida.
 
-Foram construídas visualizações para representar:
+## Como executar
 
-- Comparações entre categorias;
-- Distribuição de valores;
-- Tendências ao longo do tempo;
-- Relações entre variáveis;
-- Proporções e composições.
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook
+```
 
-Além da implementação, cada escolha foi justificada com base em princípios de percepção visual e eficácia comunicacional.
+Abra [`Desafios_de_Visualização_de_Dados.ipynb`](Desafios_de_Visualização_de_Dados.ipynb) e execute todas as células.
 
-### Parte 2 — Refatoração Crítica de Gráficos
-Nesta etapa, foram analisados gráficos propositalmente problemáticos, com o objetivo de identificar falhas de design e propor versões refatoradas mais adequadas.
+---
 
-Entre os principais problemas avaliados, estão:
-
-- Uso inadequado de escalas e eixos;
-- Excesso de elementos visuais desnecessários;
-- Cores sem significado analítico;
-- Poluição visual;
-- Baixa legibilidade;
-- Escolhas de gráficos pouco eficazes para o tipo de comparação proposta.
-
-Cada refatoração foi acompanhada de justificativas baseadas em teoria, buscando tornar os gráficos mais eficientes, informativos e visualmente claros.
-
-## Contexto da Análise
-
-No papel de analista de dados, a proposta da atividade é desenvolver não apenas a habilidade técnica de gerar gráficos, mas também a capacidade crítica de avaliar a qualidade de uma visualização.
-
-Mais do que “fazer gráficos bonitos”, o objetivo é compreender como escolhas de design influenciam diretamente a interpretação dos dados e a tomada de decisão.
-
-Ao final, espera-se que a atividade contribua para uma visão mais analítica sobre visualização de dados, unindo **programação**, **percepção visual** e **comunicação de informação**.
+Projeto da disciplina Análise Avançada de Dados, 5º período de Engenharia de Software (UNIFSA).
